@@ -287,7 +287,7 @@ validé alors qu'il reste des `...` à remplacer (l'élève reçoit « Il reste 
 
 ## Fichier d'import et questions d'exemple
 
-Le fichier à produire a exactement cette structure (`format`, `version`, `title` et `description` de la banque, puis la liste `questions`). Chaque question : `title`, `chapter`, `difficulty` (1 facile, 2 moyen, 3 difficile), `skills` (liste), `template`. Voici les 132 questions de la banque fournie avec l'application, toutes testées : elles montrent les bons usages de chaque type de champ.
+Le fichier à produire a exactement cette structure (`format`, `version`, `title` et `description` de la banque, puis la liste `questions`). Chaque question : `title`, `chapter`, `difficulty` (1 facile, 2 moyen, 3 difficile), `skills` (liste), `template`. Voici les 140 questions de la banque fournie avec l'application, toutes testées : elles montrent les bons usages de chaque type de champ.
 
 ```json
 {
@@ -4138,6 +4138,209 @@ Le fichier à produire a exactement cette structure (`format`, `version`, `title
           }
         ],
         "solution": "`{{ forme }}` vaut `{{ val }}`."
+      }
+    },
+    {
+      "uid": "WEB-01",
+      "title": "Structure d'une page : dans head ou dans body ?",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 1,
+      "skills": [
+        "HTML : structure d'une page"
+      ],
+      "template": {
+        "code": "ELEMENTS = [\n    ('<title>Ma page</title>', True), ('<meta charset=\"utf-8\">', True), ('<link rel=\"stylesheet\" href=\"style.css\">', True),\n    ('<h1>Les smileys</h1>', False), ('<p>Un paragraphe</p>', False), ('<img src=\"smiley.png\" alt=\"Un smiley\">', False),\n    ('<nav>...</nav>', False), ('<main>...</main>', False), ('<footer>...</footer>', False), ('<a href=\"page2.html\">Suite</a>', False),\n]\ntete = sample(ELEMENTS[:3], randint(1, 3))\ncorps = sample(ELEMENTS[3:], 5 - len(tete))\noptions = shuffled([(\"`\" + t + \"`\", ok) for t, ok in tete + corps])",
+        "statement": "Une page HTML bien formée contient un élément `<head>` (l'en-tête) et un élément `<body>` (le corps).\n\nParmi les éléments ci-dessous, **lesquels doivent être placés dans l'élément `<head>`** ?",
+        "fields": [
+          {
+            "type": "choice",
+            "label": "Cochez tous les éléments qui vont dans `<head>`",
+            "options": "options",
+            "multiple": true
+          }
+        ],
+        "solution": "Dans `<head>` : {{ \", \".join(t for t, ok in options if ok) }}.\n\nL'en-tête contient des **informations sur le document** qui ne s'affichent pas dans la page : le titre de l'onglet\n(`<title>`), l'encodage (`<meta charset>`), le lien vers la feuille de style (`<link>`). Tout ce qui s'affiche dans la page\n(titres, paragraphes, images, liens, menus…) va dans `<body>`.",
+        "hints": [
+          "`<head>` ne contient que des informations sur le document, qui ne s'affichent pas dans la page elle-même.",
+          "Trois éléments du cours vont dans `<head>` : `<title>` (le titre de l'onglet), `<meta charset>` (l'encodage) et `<link>` (la feuille de style)."
+        ]
+      }
+    },
+    {
+      "uid": "WEB-02",
+      "title": "Quelle balise pour… ?",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 1,
+      "skills": [
+        "HTML : balises"
+      ],
+      "template": {
+        "code": "BALISES = [\n    (\"un titre de niveau 1\", \"h1\", \"titres\"), (\"un titre de niveau 2\", \"h2\", \"titres\"), (\"un paragraphe\", \"p\", \"texte\"),\n    (\"un groupe de mots important (affiché en gras)\", \"strong\", \"texte\"), (\"un mot mis en relief (affiché en italique)\", \"em\", \"texte\"),\n    (\"un lien cliquable (hyperlien)\", \"a\", \"texte\"), (\"une image\", \"img\", \"texte\"),\n    (\"une liste non numérotée (à puces)\", \"ul\", \"listes\"), (\"une liste numérotée\", \"ol\", \"listes\"), (\"un élément d'une liste\", \"li\", \"listes\"),\n    (\"un tableau\", \"table\", \"tableaux\"), (\"une ligne dans un tableau\", \"tr\", \"tableaux\"), (\"une cellule dans un tableau\", \"td\", \"tableaux\"),\n    (\"le menu de navigation\", \"nav\", \"blocs\"), (\"l'en-tête (d'une page, d'une section…)\", \"header\", \"blocs\"),\n    (\"le pied de page\", \"footer\", \"blocs\"), (\"le contenu principal de la page\", \"main\", \"blocs\"),\n    (\"un encadré « hors texte » (souvent sur le côté)\", \"aside\", \"blocs\"), (\"un article\", \"article\", \"blocs\"),\n    (\"une section\", \"section\", \"blocs\"),\n]\nsens, bonne, famille = choice(BALISES)\nvoisines = [b for s, b, f in BALISES if f == famille and b != bonne]\nautres = [b for s, b, f in BALISES if f != famille]\nfausses = sample(voisines, min(2, len(voisines)))\nfausses += sample(autres, 3 - len(fausses))\noptions = [(f\"`<{b}>`\", b == bonne) for b in [bonne] + fausses]",
+        "statement": "Quelle balise HTML permet de définir **{{ sens }}** ?",
+        "fields": [
+          {
+            "type": "choice",
+            "label": "",
+            "options": "options"
+          }
+        ],
+        "solution": "C'est la balise `<{{ bonne }}>` : elle définit {{ sens }}.",
+        "hints": [
+          "Revoyez le tableau « Quelques balises utiles » du cours : titres, texte, listes, tableaux, puis les blocs qui découpent la page.",
+          "Les blocs de la page portent des noms anglais : *navigation*, *header* (en-tête), *footer* (pied), *main* (principal), *aside* (à côté)…"
+        ]
+      }
+    },
+    {
+      "uid": "WEB-03",
+      "title": "Écrire un lien",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 1,
+      "skills": [
+        "HTML : liens et images"
+      ],
+      "template": {
+        "code": "import itertools\n\ndef variantes(balise, attributs, contenu=None):\n    \"\"\"Toutes les écritures acceptées de <balise attr=\"...\"...>contenu</balise> (ou de la balise vide).\"\"\"\n    res = []\n    for ordre in itertools.permutations(attributs):\n        for q in ('\"', \"'\"):\n            if any(q in val for _, val in ordre):\n                continue          # alt='La salle d'escalade' : la valeur ne peut pas contenir le guillemet choisi\n            for egal in (\"=\", \" = \"):\n                debut = \"<\" + balise + \"\".join(f\" {nom}{egal}{q}{val}{q}\" for nom, val in ordre)\n                if contenu is None:\n                    fins = [\">\", \"/>\", \" />\"]\n                else:\n                    fins = [\">\" + contenu + \"</\" + balise + \">\"]\n                res += [debut + f for f in fins]\n    return res\n\nLIENS = [\n    (\"Aller sur l'ENT\", \"https://lycees.netocentre.fr\", \"le site de l'ENT\"),\n    (\"Belle-ile\", \"https://www.biglac.fr\", \"le site du lac\"),\n    (\"Wikipédia\", \"https://fr.wikipedia.org\", \"Wikipédia\"),\n    (\"la galerie\", \"galerie.html\", \"la page `galerie.html`, placée dans le même dossier\"),\n    (\"nos tarifs\", \"tarifs.html\", \"la page `tarifs.html`, placée dans le même dossier\"),\n    (\"Préparer ma première séance\", \"debuter.html\", \"la page `debuter.html`, placée dans le même dossier\"),\n    (\"les horaires\", \"infos/horaires.html\", \"la page `horaires.html`, placée dans le sous-dossier `infos`\"),\n    (\"le plan\", \"infos/plan.html\", \"la page `plan.html`, placée dans le sous-dossier `infos`\"),\n    (\"Contact\", \"contact.html\", \"la page `contact.html`, placée dans le même dossier\"),\n    (\"le site du lycée\", \"https://www.lycee-exemple.fr\", \"le site `https://www.lycee-exemple.fr`\"),\n    (\"la recette\", \"recettes/raclette.html\", \"la page `raclette.html`, placée dans le sous-dossier `recettes`\"),\n    (\"Accueil\", \"index.html\", \"la page `index.html`, placée dans le même dossier\"),\n]\nANCRES = [(\"les 3 mémoires\", \"memoires\", \"h2\"), (\"nos activités\", \"activites\", \"h2\"), (\"le plan d'accès\", \"acces\", \"h3\"),\n          (\"les règles de sécurité\", \"securite\", \"h2\")]\nif coin(0.3):\n    texte, cible, balise = choice(ANCRES)\n    adresse = \"#\" + cible\n    vers = f\"le titre `<{balise} id=\\\"{cible}\\\">…</{balise}>` de la même page\"\nelse:\n    texte, adresse, vers = choice(LIENS)\nacceptees = variantes(\"a\", [(\"href\", adresse)], texte)",
+        "statement": "Écrire l'élément HTML qui affiche le texte **{{ texte }}** sous la forme d'un lien vers {{ vers }}.",
+        "fields": [
+          {
+            "type": "text",
+            "label": "Élément HTML",
+            "answer": "acceptees"
+          }
+        ],
+        "solution": "`{{ acceptees[0] }}`\n\nUn lien s'écrit avec l'élément `<a>` (comme « ancre ») : l'attribut `href` contient l'adresse visée, le texte\ncliquable est placé entre la balise ouvrante et la balise fermante.{{ \" Pour viser un élément de la même page, on écrit `#` suivi de son `id`.\" if adresse.startswith(\"#\") else \"\" }}",
+        "hints": [
+          "Modèle du cours : `<a href=\"adresse de la ressource\">support du lien</a>`.",
+          "Pour un lien vers un élément de la même page, l'adresse est `#` suivi de l'`id` de cet élément. Pour une page du même site, l'adresse est son chemin relatif (par exemple `infos/page.html`)."
+        ]
+      }
+    },
+    {
+      "uid": "WEB-04",
+      "title": "Insérer une image",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 1,
+      "skills": [
+        "HTML : liens et images"
+      ],
+      "template": {
+        "code": "import itertools\n\ndef variantes(balise, attributs, contenu=None):\n    \"\"\"Toutes les écritures acceptées de <balise attr=\"...\"...>contenu</balise> (ou de la balise vide).\"\"\"\n    res = []\n    for ordre in itertools.permutations(attributs):\n        for q in ('\"', \"'\"):\n            if any(q in val for _, val in ordre):\n                continue          # alt='La salle d'escalade' : la valeur ne peut pas contenir le guillemet choisi\n            for egal in (\"=\", \" = \"):\n                debut = \"<\" + balise + \"\".join(f\" {nom}{egal}{q}{val}{q}\" for nom, val in ordre)\n                if contenu is None:\n                    fins = [\">\", \"/>\", \" />\"]\n                else:\n                    fins = [\">\" + contenu + \"</\" + balise + \">\"]\n                res += [debut + f for f in fins]\n    return res\n\nIMAGES = [(\"salle.jpg\", \"La salle d'escalade\"), (\"mur.png\", \"Un mur couvert de prises\"), (\"logo.png\", \"Logo du club\"),\n          (\"smiley.png\", \"Un smiley\"), (\"fleur.png\", \"Une fleur\"), (\"kayak.jpg\", \"Un kayak sur le lac\"),\n          (\"raclette.jpg\", \"Une raclette\"), (\"bloc.png\", \"Un bloc vert\")]\nfichier, alt = choice(IMAGES)\ndossier = choice([\"img\", \"images\", \"photos\"])\nsrc = dossier + \"/\" + fichier\nlargeur = choice([None, None, 120, 150, 200, 250, 300])\nattributs = [(\"src\", src), (\"alt\", alt)] + ([(\"width\", str(largeur))] if largeur else [])\nacceptees = variantes(\"img\", attributs)",
+        "statement": "La page HTML est enregistrée dans un dossier qui contient un sous-dossier `{{ dossier }}` ; l'image `{{ fichier }}` se\ntrouve dans ce sous-dossier.\n\nÉcrire la balise qui insère cette image dans la page, avec le texte alternatif **{{ alt }}**{{ f\" et une largeur de {largeur} pixels\" if largeur else \"\" }}.",
+        "fields": [
+          {
+            "type": "text",
+            "label": "Balise HTML",
+            "answer": "acceptees"
+          }
+        ],
+        "solution": "`{{ acceptees[0] }}`\n\n- `src` : où se trouve l'image ; ici un chemin **relatif** (sous-dossier, puis `/`, puis le nom du fichier).\n- `alt` : le texte affiché si l'image ne peut pas être chargée (il aide aussi les moteurs de recherche).\n{{ \"- `width` : la largeur en pixels (on écrit seulement le nombre).\" if largeur else \"\" }}\n\nLa balise `<img>` n'a pas de balise fermante.",
+        "hints": [
+          "Une image s'insère avec la balise `<img>`, qui n'a pas de balise fermante. Ses attributs : `src` (où est l'image), `alt` (texte alternatif){{ \", `width` (largeur)\" if largeur else \"\" }}.",
+          "Le chemin relatif part du dossier de la page : `sous-dossier/nom_du_fichier`, par exemple `img/fleur.png`."
+        ]
+      }
+    },
+    {
+      "uid": "WEB-05",
+      "title": "Sélecteurs CSS : quels éléments sont concernés ?",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 2,
+      "skills": [
+        "CSS : sélecteurs"
+      ],
+      "template": {
+        "code": "THEMES = {\n    \"nautique\": (\"Club nautique Les Vagues\", \"Votre passion de la mer depuis 1995\", \"Nos activités\",\n                 [(\"Voile\", \"Initiations sur dériveur et catamaran\", \"À partir de 25 €\"),\n                  (\"Kayak\", \"Découverte du lac en kayak simple ou double\", \"À partir de 15 €\"),\n                  (\"Paddle\", \"Balade sur le lac, debout sur la planche\", \"À partir de 12 €\"),\n                  (\"Aviron\", \"Sortie en équipe au lever du soleil\", \"À partir de 20 €\")]),\n    \"escalade\": (\"Salle Magnésie\", \"Grimper toute l'année\", \"La salle\",\n                 [(\"Le mur\", \"Plus de cent prises, au-dessus d'épais tapis\", \"Accès libre\"),\n                  (\"Le code couleur\", \"Du jaune au noir, de plus en plus difficile\", \"Pour tous les niveaux\"),\n                  (\"Un bloc vert\", \"On part du départ, on finit au top\", \"Niveau débutant\"),\n                  (\"Les cours\", \"Le mercredi et le samedi matin\", \"Sur inscription\")]),\n    \"fromagerie\": (\"La cave du Jura\", \"Fromages au lait cru\", \"Nos principales offres\",\n                   [(\"Les fromages\", \"Élaborés dans la plus pure tradition\", \"Comté, morbier, bleu\"),\n                    (\"Les accessoires\", \"Plateaux et outils pour la dégustation\", \"À partir de 9 €\"),\n                    (\"La raclette\", \"Le plateau complet pour quatre personnes\", \"32 € le plateau\"),\n                    (\"Les ateliers\", \"Apprendre à affiner son fromage\", \"Le samedi\")]),\n    \"cinema\": (\"Cinéma Le Rex\", \"Trois salles en centre-ville\", \"À l'affiche\",\n               [(\"Coco\", \"Un voyage au pays des ancêtres\", \"Séance à 14 h\"),\n                (\"Wall-E\", \"Un petit robot seul sur la Terre\", \"Séance à 16 h\"),\n                (\"Shrek\", \"Un ogre, un âne et une princesse\", \"Séance à 18 h\"),\n                (\"Ratatouille\", \"Un rat qui rêve de cuisiner\", \"Séance à 20 h\")]),\n}\ntitre, slogan, titre_section, fiches = THEMES[choice(list(THEMES))]\ncls_article = choice([\"cadre\", \"activite\", \"carte\", \"fiche\"])\ncls_desc = choice([\"description\", \"resume\", \"texte\"])\ncls_info = choice([\"prix\", \"info\", \"detail\"])\nnb = randint(2, 3)\nfiches = sample(fiches, nb)\n\ndef el(tag, texte=None, enfants=None, **attrs):\n    if \"cls\" in attrs:\n        attrs[\"class\"] = attrs.pop(\"cls\")\n    return {\"tag\": tag, \"attrs\": attrs, \"texte\": texte, \"enfants\": enfants or []}\n\nheader = el(\"header\", enfants=[el(\"h1\", titre), el(\"p\", slogan, **({\"cls\": \"slogan\"} if coin() else {}))])\narticles = []\nsans_classe = randint(0, nb - 1) if coin(0.5) else -1\nfor k, (nom, desc, info) in enumerate(fiches):\n    p_desc = el(\"p\", desc, **({\"cls\": cls_desc} if coin(0.7) else {}))\n    p_info = el(\"p\", info, cls=cls_info)\n    articles.append(el(\"article\", enfants=[el(\"h3\", nom), p_desc, p_info], **({} if k == sans_classe else {\"cls\": cls_article})))\nsection = el(\"section\", enfants=[el(\"h2\", titre_section)] + ([el(\"p\", \"Choisissez votre formule.\")] if coin() else []) + articles)\ncontact = el(\"section\", enfants=[el(\"h2\", \"Nous trouver\"), el(\"p\", \"Ouvert du mardi au samedi.\"), el(\"p\", \"Accès en bus, ligne 4.\")])\nfooter = el(\"footer\", enfants=[el(\"p\", \"Site réalisé en NSI.\")])\npage = el(\"body\", enfants=[header, el(\"main\", enfants=[section] + ([contact] if coin(0.6) else [])), footer])\n\n# un identifiant posé sur un titre ou un paragraphe au hasard\ndef tous(n, anc=()):\n    yield n, anc\n    for e in n[\"enfants\"]:\n        yield from tous(e, anc + (n,))\nfeuilles = [n for n, a in tous(page) if n[\"texte\"] is not None]\nident = choice([\"important\", \"promo\", \"contact\", \"accueil\"])\nchoice(feuilles)[\"attrs\"][\"id\"] = ident\n\ndef ouvrante(n):\n    return \"<\" + n[\"tag\"] + \"\".join(f' {k}=\"{v}\"' for k, v in n[\"attrs\"].items()) + \">\"\n\ndef ligne(n):\n    return ouvrante(n) + n[\"texte\"] + \"</\" + n[\"tag\"] + \">\"\n\ndef rendu(n, ind=0):\n    pad = \"  \" * ind\n    if n[\"texte\"] is not None:\n        return [pad + ligne(n)]\n    return [pad + ouvrante(n)] + [l for e in n[\"enfants\"] for l in rendu(e, ind + 1)] + [pad + \"</\" + n[\"tag\"] + \">\"]\n\nhtml = \"\\n\".join(rendu(page))\n\ndef concerne(sel, n, anc):\n    \"\"\"Le sélecteur (simple, descendant « a b », .classe ou #id) concerne-t-il l'élément n ?\"\"\"\n    def simple(s, x):\n        if s.startswith(\".\"):\n            return s[1:] in x[\"attrs\"].get(\"class\", \"\").split()\n        if s.startswith(\"#\"):\n            return x[\"attrs\"].get(\"id\") == s[1:]\n        return x[\"tag\"] == s\n    parts = sel.split()\n    if len(parts) == 1:\n        return simple(parts[0], n)\n    return simple(parts[1], n) and any(simple(parts[0], a) for a in anc)\n\ndef decrire(s):\n    \"\"\"Ce que concerne un sélecteur, en français.\"\"\"\n    def un(x):\n        if x.startswith(\".\"):\n            return \"les éléments dont l'attribut `class` vaut `\" + x[1:] + \"`\"\n        if x.startswith(\"#\"):\n            return \"l'élément dont l'attribut `id` vaut `\" + x[1:] + \"`\"\n        return \"les éléments `<\" + x + \">`\"\n    if \" \" in s:\n        a, b = s.split()\n        return un(b) + \" **contenus dans** un élément `<\" + a + \">` (même indirectement)\"\n    return (\"tous \" if not s.startswith(\"#\") else \"\") + un(s)\n\nelements = [(n, a) for n, a in tous(page) if n[\"tag\"] != \"body\"]\ndef cibles(sel):\n    return [n for n, a in elements if concerne(sel, n, a)]\n\nSELECTEURS = [\"p\", \"h2\", \"h3\", \"article p\", \"header p\", \"section p\", \"main h2\", \"footer p\", \"article h3\",\n              \".\" + cls_desc, \".\" + cls_info, \"#\" + ident]\nsel = choice(SELECTEURS)\nok = cibles(sel)\nlignes = [n for n in feuilles]\nrequire(1 <= len(ok) and any(n not in ok for n in lignes))\nvrais = [n for n in lignes if n in ok]\nfaux = [n for n in lignes if n not in ok]\nvrais = sample(vrais, min(len(vrais), randint(1, 3)))\nfaux = sample(faux, min(len(faux), 6 - len(vrais)))\noptions = shuffled([(\"`\" + ligne(n) + \"`\", n in ok) for n in vrais + faux])\npropriete = choice([\"color: red;\", \"background-color: yellow;\", \"border-style: solid;\", \"font-size: 20px;\"])",
+        "statement": "On donne le contenu de l'élément `<body>` d'une page HTML :\n\n{{ code_block(html, \"html\") }}\n\nLa feuille de style de la page contient la règle :\n\n{{ code_block(sel + \" { \" + propriete + \" }\", \"css\") }}\n\nParmi les éléments ci-dessous, **lesquels sont concernés par cette règle** ?",
+        "fields": [
+          {
+            "type": "choice",
+            "label": "Cochez tous les éléments concernés",
+            "options": "options",
+            "multiple": true
+          }
+        ],
+        "solution": "Le sélecteur `{{ sel }}` concerne {{ decrire(sel) }}.\n\nIci : {{ \", \".join(\"`\" + ligne(n) + \"`\" for n in ok) }}.",
+        "hints": [
+          "Quatre sortes de sélecteurs : `p` (tous les éléments `<p>`), `article p` (les `<p>` **contenus dans** un `<article>`), `.nom` (les éléments qui ont `class=\"nom\"`) et `#nom` (l'élément qui a `id=\"nom\"`).",
+          "Pour `article p`, remontez depuis chaque paragraphe : est-il à l'intérieur d'un `<article>` (même s'il y a d'autres éléments entre les deux) ?"
+        ]
+      }
+    },
+    {
+      "uid": "WEB-06",
+      "title": "Sélecteurs CSS : combien d'éléments ?",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 2,
+      "skills": [
+        "CSS : sélecteurs"
+      ],
+      "template": {
+        "code": "THEMES = {\n    \"nautique\": (\"Club nautique Les Vagues\", \"Votre passion de la mer depuis 1995\", \"Nos activités\",\n                 [(\"Voile\", \"Initiations sur dériveur et catamaran\", \"À partir de 25 €\"),\n                  (\"Kayak\", \"Découverte du lac en kayak simple ou double\", \"À partir de 15 €\"),\n                  (\"Paddle\", \"Balade sur le lac, debout sur la planche\", \"À partir de 12 €\"),\n                  (\"Aviron\", \"Sortie en équipe au lever du soleil\", \"À partir de 20 €\")]),\n    \"escalade\": (\"Salle Magnésie\", \"Grimper toute l'année\", \"La salle\",\n                 [(\"Le mur\", \"Plus de cent prises, au-dessus d'épais tapis\", \"Accès libre\"),\n                  (\"Le code couleur\", \"Du jaune au noir, de plus en plus difficile\", \"Pour tous les niveaux\"),\n                  (\"Un bloc vert\", \"On part du départ, on finit au top\", \"Niveau débutant\"),\n                  (\"Les cours\", \"Le mercredi et le samedi matin\", \"Sur inscription\")]),\n    \"fromagerie\": (\"La cave du Jura\", \"Fromages au lait cru\", \"Nos principales offres\",\n                   [(\"Les fromages\", \"Élaborés dans la plus pure tradition\", \"Comté, morbier, bleu\"),\n                    (\"Les accessoires\", \"Plateaux et outils pour la dégustation\", \"À partir de 9 €\"),\n                    (\"La raclette\", \"Le plateau complet pour quatre personnes\", \"32 € le plateau\"),\n                    (\"Les ateliers\", \"Apprendre à affiner son fromage\", \"Le samedi\")]),\n    \"cinema\": (\"Cinéma Le Rex\", \"Trois salles en centre-ville\", \"À l'affiche\",\n               [(\"Coco\", \"Un voyage au pays des ancêtres\", \"Séance à 14 h\"),\n                (\"Wall-E\", \"Un petit robot seul sur la Terre\", \"Séance à 16 h\"),\n                (\"Shrek\", \"Un ogre, un âne et une princesse\", \"Séance à 18 h\"),\n                (\"Ratatouille\", \"Un rat qui rêve de cuisiner\", \"Séance à 20 h\")]),\n}\ntitre, slogan, titre_section, fiches = THEMES[choice(list(THEMES))]\ncls_article = choice([\"cadre\", \"activite\", \"carte\", \"fiche\"])\ncls_desc = choice([\"description\", \"resume\", \"texte\"])\ncls_info = choice([\"prix\", \"info\", \"detail\"])\nnb = randint(2, 3)\nfiches = sample(fiches, nb)\n\ndef el(tag, texte=None, enfants=None, **attrs):\n    if \"cls\" in attrs:\n        attrs[\"class\"] = attrs.pop(\"cls\")\n    return {\"tag\": tag, \"attrs\": attrs, \"texte\": texte, \"enfants\": enfants or []}\n\nheader = el(\"header\", enfants=[el(\"h1\", titre), el(\"p\", slogan, **({\"cls\": \"slogan\"} if coin() else {}))])\narticles = []\nsans_classe = randint(0, nb - 1) if coin(0.5) else -1\nfor k, (nom, desc, info) in enumerate(fiches):\n    p_desc = el(\"p\", desc, **({\"cls\": cls_desc} if coin(0.7) else {}))\n    p_info = el(\"p\", info, cls=cls_info)\n    articles.append(el(\"article\", enfants=[el(\"h3\", nom), p_desc, p_info], **({} if k == sans_classe else {\"cls\": cls_article})))\nsection = el(\"section\", enfants=[el(\"h2\", titre_section)] + ([el(\"p\", \"Choisissez votre formule.\")] if coin() else []) + articles)\ncontact = el(\"section\", enfants=[el(\"h2\", \"Nous trouver\"), el(\"p\", \"Ouvert du mardi au samedi.\"), el(\"p\", \"Accès en bus, ligne 4.\")])\nfooter = el(\"footer\", enfants=[el(\"p\", \"Site réalisé en NSI.\")])\npage = el(\"body\", enfants=[header, el(\"main\", enfants=[section] + ([contact] if coin(0.6) else [])), footer])\n\n# un identifiant posé sur un titre ou un paragraphe au hasard\ndef tous(n, anc=()):\n    yield n, anc\n    for e in n[\"enfants\"]:\n        yield from tous(e, anc + (n,))\nfeuilles = [n for n, a in tous(page) if n[\"texte\"] is not None]\nident = choice([\"important\", \"promo\", \"contact\", \"accueil\"])\nchoice(feuilles)[\"attrs\"][\"id\"] = ident\n\ndef ouvrante(n):\n    return \"<\" + n[\"tag\"] + \"\".join(f' {k}=\"{v}\"' for k, v in n[\"attrs\"].items()) + \">\"\n\ndef ligne(n):\n    return ouvrante(n) + n[\"texte\"] + \"</\" + n[\"tag\"] + \">\"\n\ndef rendu(n, ind=0):\n    pad = \"  \" * ind\n    if n[\"texte\"] is not None:\n        return [pad + ligne(n)]\n    return [pad + ouvrante(n)] + [l for e in n[\"enfants\"] for l in rendu(e, ind + 1)] + [pad + \"</\" + n[\"tag\"] + \">\"]\n\nhtml = \"\\n\".join(rendu(page))\n\ndef concerne(sel, n, anc):\n    \"\"\"Le sélecteur (simple, descendant « a b », .classe ou #id) concerne-t-il l'élément n ?\"\"\"\n    def simple(s, x):\n        if s.startswith(\".\"):\n            return s[1:] in x[\"attrs\"].get(\"class\", \"\").split()\n        if s.startswith(\"#\"):\n            return x[\"attrs\"].get(\"id\") == s[1:]\n        return x[\"tag\"] == s\n    parts = sel.split()\n    if len(parts) == 1:\n        return simple(parts[0], n)\n    return simple(parts[1], n) and any(simple(parts[0], a) for a in anc)\n\ndef decrire(s):\n    \"\"\"Ce que concerne un sélecteur, en français.\"\"\"\n    def un(x):\n        if x.startswith(\".\"):\n            return \"les éléments dont l'attribut `class` vaut `\" + x[1:] + \"`\"\n        if x.startswith(\"#\"):\n            return \"l'élément dont l'attribut `id` vaut `\" + x[1:] + \"`\"\n        return \"les éléments `<\" + x + \">`\"\n    if \" \" in s:\n        a, b = s.split()\n        return un(b) + \" **contenus dans** un élément `<\" + a + \">` (même indirectement)\"\n    return (\"tous \" if not s.startswith(\"#\") else \"\") + un(s)\n\nelements = [(n, a) for n, a in tous(page) if n[\"tag\"] != \"body\"]\ndef cibles(sel):\n    return [n for n, a in elements if concerne(sel, n, a)]\n\nSELECTEURS = [\"p\", \"h3\", \"article p\", \"section p\", \"main p\", \"header p\", \"section h2\",\n              \".\" + cls_article, \".\" + cls_desc, \".\" + cls_info, \"article .\" + cls_info]\nsel = choice(SELECTEURS)\nreponse = len(cibles(sel))\nrequire(reponse >= 1)\npropriete = choice([\"color: blue;\", \"background-color: azure;\", \"border-style: dashed;\", \"margin: 10px;\"])",
+        "statement": "On donne le contenu de l'élément `<body>` d'une page HTML :\n\n{{ code_block(html, \"html\") }}\n\nLa feuille de style de la page contient la règle :\n\n{{ code_block(sel + \" { \" + propriete + \" }\", \"css\") }}\n\n**Combien d'éléments de la page** cette règle concerne-t-elle ?",
+        "fields": [
+          {
+            "type": "number",
+            "label": "Nombre d'éléments",
+            "answer": "reponse"
+          }
+        ],
+        "solution": "**{{ reponse }}** élément(s) : le sélecteur `{{ sel }}` concerne {{ decrire(sel) }}.",
+        "hints": [
+          "`.nom` concerne tous les éléments qui ont `class=\"nom\"`, quelle que soit leur balise (des `<article>` comme des `<p>`).",
+          "Un sélecteur composé `a b` concerne les éléments `b` situés **à l'intérieur** d'un élément `a`, même indirectement (plusieurs niveaux plus bas)."
+        ]
+      }
+    },
+    {
+      "uid": "WEB-07",
+      "title": "Modèle des boîtes : la largeur occupée",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 2,
+      "skills": [
+        "CSS : modèle des boîtes"
+      ],
+      "template": {
+        "code": "balise = choice([\"article\", \"section\", \"div\", \"aside\"])\nw = choice([200, 250, 300, 320, 400, 450, 500])\npad = choice([5, 10, 15, 20, 25, 30])\nbord = choice([1, 2, 3, 5, 8, 10])\nmarge = choice([0, 10, 20, 25, 30, 40, 50])\ndemande = choice([\"totale\", \"bordure\"])\nrequire(marge > 0 or demande == \"bordure\")\nregle = f\"{balise} {{\\n  width: {w}px;\\n  padding: {pad}px;\\n  border-style: solid;\\n  border-width: {bord}px;\\n  margin: {marge}px;\\n}}\"\nif demande == \"totale\":\n    reponse = w + 2 * pad + 2 * bord + 2 * marge\n    phrase = \"Quelle **largeur totale** l'élément occupe-t-il sur la page, marges extérieures comprises ?\"\n    calcul = f\"{w} + 2 × {pad} + 2 × {bord} + 2 × {marge} = {reponse}\"\nelse:\n    reponse = w + 2 * pad + 2 * bord\n    phrase = \"Quelle est la largeur de l'élément **mesurée d'un bord extérieur de la bordure à l'autre** (sans les marges extérieures) ?\"\n    calcul = f\"{w} + 2 × {pad} + 2 × {bord} = {reponse}\"",
+        "statement": "Un élément `<{{ balise }}>` est mis en forme par la règle :\n\n{{ code_block(regle, \"css\") }}\n\n{{ phrase }}",
+        "fields": [
+          {
+            "type": "number",
+            "label": "Largeur",
+            "answer": "reponse",
+            "suffix": "px"
+          }
+        ],
+        "solution": "`width` est la largeur de la **zone du contenu** seulement. De l'intérieur vers l'extérieur, on ajoute le `padding`\n(marge intérieure), la bordure, puis le `margin` (marge extérieure), **à gauche et à droite** :\n\n{{ calcul }} pixels.",
+        "hints": [
+          "Dans le modèle des boîtes, de l'intérieur vers l'extérieur : contenu (`width`), `padding`, bordure (`border-width`), `margin`.",
+          "Chaque épaisseur compte **deux fois** : une fois à gauche, une fois à droite."
+        ]
+      }
+    },
+    {
+      "uid": "WEB-08",
+      "title": "Écrire une déclaration CSS",
+      "chapter": "Web : HTML et CSS",
+      "difficulty": 1,
+      "skills": [
+        "CSS : propriétés"
+      ],
+      "template": {
+        "code": "n = choice([10, 15, 20, 25, 30, 40])\nCOULEURS = [(\"rouge\", \"red\"), (\"bleu\", \"blue\"), (\"vert\", \"green\"), (\"jaune\", \"yellow\"), (\"noir\", \"black\"), (\"blanc\", \"white\")]\nnom_c, coul = choice(COULEURS)\ntaille = choice([12, 14, 16, 20, 24, 28])\nlargeur = choice([200, 250, 300, 400, 500])\nSTYLES = [(\"en trait plein\", \"solid\"), (\"en tirets\", \"dashed\"), (\"en pointillés\", \"dotted\")]\nnom_s, style = choice(STYLES)\nep = choice([2, 3, 5])\nDEMANDES = [\n    (f\"une **marge intérieure** de {n} pixels\", \"padding\", f\"{n}px\"),\n    (f\"une **marge extérieure** de {n} pixels\", \"margin\", f\"{n}px\"),\n    (f\"une **couleur de police** {nom_c} (`{coul}`)\", \"color\", coul),\n    (f\"une **couleur d'arrière-plan** {nom_c} (`{coul}`)\", \"background-color\", coul),\n    (f\"une **taille de police** de {taille} pixels\", \"font-size\", f\"{taille}px\"),\n    (f\"une **bordure {nom_s}** (`{style}`)\", \"border-style\", style),\n    (f\"une **épaisseur de bordure** de {ep} pixels\", \"border-width\", f\"{ep}px\"),\n    (f\"une **largeur** de {largeur} pixels\", \"width\", f\"{largeur}px\"),\n]\ndemande, prop, val = choice(DEMANDES)\nacceptees = [prop + a + val + b for a in (\": \", \":\", \" :\", \" : \") for b in (\";\", \"\", \" ;\")]",
+        "statement": "Écrire la **déclaration CSS** (propriété et valeur) qui donne à un élément {{ demande }}.\n\n*Exemple de déclaration :* `width: 500px;`",
+        "fields": [
+          {
+            "type": "text",
+            "label": "Déclaration",
+            "answer": "acceptees"
+          }
+        ],
+        "solution": "`{{ prop }}: {{ val }};`\n\nUne déclaration associe une **propriété** (`{{ prop }}`) à une **valeur** (`{{ val }}`), séparées par `:` et suivies d'un `;`.",
+        "hints": [
+          "Une déclaration s'écrit `propriété: valeur;`. Revoyez le tableau « Quelques propriétés css » du cours.",
+          "Marge intérieure : `padding` ; marge extérieure : `margin` ; couleur du texte : `color` ; fond : `background-color` ; les dimensions s'écrivent avec leur unité (`20px`)."
+        ]
       }
     }
   ]
